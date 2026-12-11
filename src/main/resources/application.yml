@@ -1,0 +1,29 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: payment-ms
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/paymentdb}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    defer-datasource-initialization: true
+  sql:
+    init:
+      mode: always
+  cloud:
+    openfeign:
+      client:
+        config:
+          account-ms:
+            connectTimeout: 3000
+            readTimeout: 3000
+account-service:
+  url: ${ACCOUNT_SERVICE_URL:http://localhost:8081}
+logging:
+  level:
+    com.example.payment.client.AccountClient: DEBUG
